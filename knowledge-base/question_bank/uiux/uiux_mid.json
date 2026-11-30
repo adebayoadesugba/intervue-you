@@ -17,7 +17,7 @@
   {
     "question": "What is the difference between qualitative and quantitative research and when do you use each?",
     "category": "uiux",
-    "difficulty": "mid",
+    "difficulty": "any",
     "stack": "ux-researcher",
     "question_type": "technical",
     "competency": "technical_depth",
@@ -74,7 +74,7 @@
   {
     "question": "How do you recruit the right participants for research?",
     "category": "uiux",
-    "difficulty": "mid",
+    "difficulty": "any",
     "stack": "ux-researcher",
     "question_type": "technical",
     "competency": "technical_depth",
@@ -117,8 +117,8 @@
   {
     "question": "How do you prioritise feedback from different user groups?",
     "category": "uiux",
-    "difficulty": "mid",
-    "stack": "ux-researcher",
+    "difficulty": "any",
+    "stack": "core",
     "question_type": "technical",
     "competency": "technical_depth",
     "reference_points": [
@@ -177,7 +177,7 @@
   {
     "question": "How do you design for colour-blind users?",
     "category": "uiux",
-    "difficulty": "mid",
+    "difficulty": "any",
     "stack": "ui-designer",
     "question_type": "technical",
     "competency": "technical_depth",
@@ -191,7 +191,7 @@
   {
     "question": "What minimum touch target size do you design for on mobile and why?",
     "category": "uiux",
-    "difficulty": "mid",
+    "difficulty": "any",
     "stack": "ui-designer",
     "question_type": "technical",
     "competency": "technical_depth",

@@ -486,46 +486,53 @@ and practical next steps. Use a professional and encouraging tone. make everythi
       }))
       .filter((c) => c.content.trim().length > 0);
 
-    // 1. Add stream: true to the OpenAI call
+    // 1. Set SSE headers BEFORE calling res.write()
+    res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
+    res.setHeader("Cache-Control", "no-cache, no-transform");
+    res.setHeader("Connection", "keep-alive");
+    res.setHeader("X-Accel-Buffering", "no"); // Prevents Nginx/proxy buffering
+    res.flushHeaders?.();
+
+    // 2. Start OpenAI stream
     const stream = await openai.chat.completions.create({
       model: "gpt-4o-mini",
-      messages: [{ role: "system", content: systemContext }, ...formattedHistory, { role: "user", content: userMessage }],
+      messages: [
+        { role: "system", content: systemContext },
+        ...formattedHistory,
+        { role: "user", content: userMessage },
+      ],
       temperature: 0.7,
       max_tokens: 500,
-      stream: true, 
-      stream_options: { include_usage: true }
+      stream: true,
+      stream_options: { include_usage: true },
     });
 
+    // 3. Stream chunks once
     for await (const chunk of stream) {
-      // 👉 2. LOG THE USAGE WHEN THE LAST CHUNK ARRIVES
       if (chunk.usage) {
-        console.log(`📊 [Coach AI] Tokens used - Prompt: ${chunk.usage.prompt_tokens} | Generated: ${chunk.usage.completion_tokens} | Total: ${chunk.usage.total_tokens}`);
+        console.log(
+          `📊 [Coach AI] Tokens used - Prompt: ${chunk.usage.prompt_tokens} | Generated: ${chunk.usage.completion_tokens} | Total: ${chunk.usage.total_tokens}`
+        );
       }
 
       const content = chunk.choices[0]?.delta?.content || "";
-      if (content) {
+      if (content && !res.writableEnded) {
         res.write(`data: ${JSON.stringify({ content })}\n\n`);
       }
     }
 
-    // 2. Set up SSE Headers
-    res.setHeader("Content-Type", "text/event-stream");
-    res.setHeader("Cache-Control", "no-cache");
-    res.setHeader("Connection", "keep-alive");
-
-    // 3. Stream the chunks to the frontend
-    for await (const chunk of stream) {
-      const content = chunk.choices[0]?.delta?.content || "";
-      if (content) {
-        res.write(`data: ${JSON.stringify({ content })}\n\n`);
-      }
+    if (!res.writableEnded) {
+      res.write(`data: [DONE]\n\n`);
+      res.end();
     }
-    
-    res.write(`data: [DONE]\n\n`);
-    res.end();
   } catch (err) {
+    console.error("Coach handler error:", err);
     if (!res.headersSent) {
       return res.status(500).json({ error: "Coach failed to respond" });
+    }
+    if (!res.writableEnded) {
+      res.write(`data: ${JSON.stringify({ error: "Stream interrupted" })}\n\n`);
+      res.end();
     }
   }
 };

@@ -3,7 +3,7 @@
     "question": "How do you manage design consistency across a product with multiple teams or squads?",
     "category": "uiux",
     "difficulty": "senior",
-    "stack": "product-designer",
+    "stack": "core",
     "question_type": "technical",
     "competency": "technical_depth",
     "reference_points": [
@@ -138,7 +138,7 @@
     "question": "How would you design a system that serves both novice and expert users?",
     "category": "uiux",
     "difficulty": "senior",
-    "stack": "product-designer",
+    "stack": "core",
     "question_type": "technical",
     "competency": "technical_depth",
     "reference_points": [
@@ -254,8 +254,8 @@
   {
     "question": "What ethical considerations apply to user research?",
     "category": "uiux",
-    "difficulty": "senior",
-    "stack": "ux-researcher",
+    "difficulty": "any",
+    "stack": "core",
     "question_type": "technical",
     "competency": "technical_depth",
     "reference_points": [
