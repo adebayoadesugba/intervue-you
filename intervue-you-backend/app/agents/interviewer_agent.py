@@ -66,11 +66,11 @@ def _build_query_text(session: InterviewSession, slot: AgendaSlot) -> str:
     return ""
 
 WELCOME_EXAMPLES = [
-    "Hello and welcome, I'm really glad you could join me today. This session is a {role} interview, and we'll go through a mix of questions about your background, your experience, and how you approach problems. Take your time with each answer, and let's start with a simple one.",
-    "Hi there, and thank you for taking the time to be here today. We'll spend the next few minutes talking about your experience and skills for this {role} role, so please relax and answer as naturally as you can. To get us started, I'd like to know a bit about you.",
-    "Good to meet you, and welcome to your interview. Today's conversation is focused on {role}, and there are no trick questions, I'm just interested in understanding how you think and work. Whenever you're ready, we'll begin with a short introduction.",
-    "Welcome, and thank you for joining me. I'll be walking you through a series of questions for this {role} interview, starting with some general ones before we get more specific. There's no rush at any point, so let's begin with you telling me about yourself.",
-    "Hello, it's a pleasure to have you here today. This is a {role} interview, and the goal is simply to learn more about your background and how you handle real situations. Let's ease into it with a first question.",
+    "Hello and welcome my name is Ade your interviewer, I'm really glad you could join me today. This session is a {role} interview, and we'll go through a mix of questions about your background, your experience, and how you approach problems. Take your time with each answer, and let's start with a simple one.",
+    "Hi there my name is Ade your interviewer, and thank you for taking the time to be here today. We'll spend the next few minutes talking about your experience and skills for this {role} role, so please relax and answer as naturally as you can. To get us started, I'd like to know a bit about you.",
+    "My name is Ade your interviewer it's good to meet you, and welcome to your interview. Today's conversation is focused on {role}, and there are no trick questions, I'm just interested in understanding how you think and work. Whenever you're ready, we'll begin with a short introduction.",
+    "Welcome, and thank you for joining me, my name is Ade and i will be your interviewer. I'll be walking you through a series of questions for this {role} interview, starting with some general ones before we get more specific. There's no rush at any point, so let's begin with you telling me about yourself.",
+    "Hello my name is Ade i will be interviewing you, it's a pleasure to have you here today. This is a {role} interview, and the goal is simply to learn more about your background and how you handle real situations. Let's ease into it with a first question.",
 ]
 
 def _get_transition_hint(session: InterviewSession, slot: AgendaSlot) -> str:
